@@ -1,17 +1,18 @@
 package com.hugofont.tema4gradle;
-
+import dev.langchain4j.model.openai.OpenAiChatModel;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.println(String.format("Hello and welcome!"));
+    public static void main(String[] args) {
+        // El TOKEN no es necesario para interactuar con modelos locales
+        final String TOKEN = "PEGA_AQUI_TU_TOKEN";
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        var model = OpenAiChatModel.builder()
+                .baseUrl("http://localhost:11434/v1")
+                .apiKey(TOKEN)
+                .modelName("gemma:2b")
+                .build();
+        String respuesta = model.chat("Cuéntame un chiste");
+        System.out.println(respuesta);
     }
 }
