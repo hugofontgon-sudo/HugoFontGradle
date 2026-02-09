@@ -1,22 +1,30 @@
 plugins {
-    id 'java'
+    id("java")
 }
 
-group = 'com.hugofont.tema4gradle'
-version = '1.0-SNAPSHOT'
+group = "com.samuelminana.tema4gradle"
+version = "1.0-SNAPSHOT"
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation(platform 'dev.langchain4j:langchain4j-bom:1.10.0')
-    implementation 'dev.langchain4j:langchain4j-open-ai'
+    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation(platform("dev.langchain4j:langchain4j-bom:1.10.0"))
+    implementation("dev.langchain4j:langchain4j-open-ai")
+
 }
 
-test {
+tasks.test {
     useJUnitPlatform()
 }
