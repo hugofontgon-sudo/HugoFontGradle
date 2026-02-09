@@ -34,3 +34,41 @@ application {
 tasks.test {
     useJUnitPlatform()
 }
+
+// --- TAREAS OLLAMA (Ejercicio 11) ---
+
+def isWindows = System.getProperty("os.name").lowercase().contains("win")
+
+tasks.register<Exec>("ollamaVersion") {
+    group = "ollama"
+    description = "Muestra la versión de Ollama (ollama --version)"
+
+    if (isWindows) {
+        commandLine("cmd", "/c", "ollama --version")
+    } else {
+        commandLine("bash", "-lc", "ollama --version")
+    }
+}
+
+tasks.register<Exec>("ollamaPs") {
+    group = "ollama"
+    description = "Muestra los modelos cargados en Ollama (ollama ps)"
+
+    if (isWindows) {
+        commandLine("cmd", "/c", "ollama ps")
+    } else {
+        commandLine("bash", "-lc", "ollama ps")
+    }
+}
+
+tasks.register("llmInfo") {
+    group = "ollama"
+    description = "Ejecuta ollamaVersion + ollamaPs y muestra 'Demo finalizada'"
+
+    dependsOn("ollamaVersion")
+    dependsOn("ollamaPs")
+
+    doLast {
+        println("Demo finalizada")
+    }
+}
